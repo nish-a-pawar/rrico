@@ -1,19 +1,14 @@
-import React from "react";
-
-function InfoCards() {
+function InfoCards({ number, title, description }) {
   return (
-    <>
-      <div className="card bg-white w-64 h-72 shadow-sm">
-        <div className="card-body">
-          <h2 className="card-title">Card title!</h2>
-          <p>
-            A card component has a figure, a body part, and inside body there
-            are title and actions parts
-          </p>
-        
-        </div>
-      </div>
-    </>
+    <article className="min-h-52 rounded-2xl border border-[#4b281e]/10 bg-ivory p-6">
+      <p className="brand-serif text-lg text-brand-gold">{number}</p>
+      <h3 className="brand-serif mt-5 text-xl font-semibold text-brown">
+        {title}
+      </h3>
+      <p className="mt-3 text-sm leading-relaxed text-muted-brown">
+        {description}
+      </p>
+    </article>
   );
 }
 

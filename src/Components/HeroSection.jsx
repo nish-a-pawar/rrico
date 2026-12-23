@@ -1,9 +1,11 @@
+import { Link } from 'react-router-dom'
 import { slides } from '../constants.jsx'
+import SectionHeading from './SectionHeading.jsx'
 
 function HeroSection() {
   return (
     <div
-      className="carousel relative mx-auto mt-0 h-[500px] w-full overflow-hidden"
+      className="carousel relative mx-auto h-[520px] w-full overflow-hidden bg-cream sm:h-[560px] lg:h-[620px]"
       role="region"
       aria-label="Featured images"
     >
@@ -17,39 +19,32 @@ function HeroSection() {
             id={slide.id}
             className="carousel-item relative h-full w-full"
           >
-            {/* Background Image */}
+            
             <img
               src={slide.src}
               alt={slide.alt}
               className="h-full w-full object-cover"
             />
 
-            {/* Dark Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-white/55 via-[#351a13]/10 to-transparent"></div>
 
-            {/* Left Aligned Text */}
-            <div className="absolute left-8 md:left-16 lg:left-24 top-1/2 -translate-y-1/2 max-w-xl text-white z-10">
+          
+            <div className="absolute left-5 right-5 top-1/2 z-10 max-w-xl -translate-y-1/2 text-white sm:left-8 sm:right-auto md:left-[calc((100%-1280px)/2+32px)] lg:left-[calc((100%-1280px)/2+48px)]">
 
-              <p className="mb-3 text-sm md:text-base uppercase tracking-[3px] font-medium">
-                Everyday essentials, made with care.
-              </p>
+              <SectionHeading
+                subtitle="EVERYDAY ESSENTIALS"
+                title="Goods for the Home"
+                align="left"
+                description="That Make Life Better"
+                classname =""
+          />
 
-              <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-5">
-                Goods for the Home
-                <br />
-                {/* That Make Life Better   SEO stuff */}
-              </h1>
-
-              <p className="text-sm md:text-lg text-gray-200 mb-7 max-w-lg">
-                Quality products for the Indian kitchen and home — a growing range, thoughtfully put together.
-              </p>
-
-              <a
-                href="/contact"
-                className="btn bg-amber-500 hover:bg-amber-600 text-black border-none rounded-full px-6 py-3 text-sm md:text-base font-semibold"
+              <Link
+                to="/products"
+                className="btn brand-btn rounded-full px-6 py-3 mt-6 text-sm font-semibold sm:text-base"
               >
                 Explore Products
-              </a>
+              </Link>
 
             </div>
 

@@ -1,16 +1,18 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { links } from '../constants.jsx'
+import logo from '../assets/rrico-logo.png'
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
-    <header className="relative z-50 w-full">
-      <div className="navbar bg-base-200 shadow-sm">
+    <header className="relative z-50 w-full border-b border-[#4b281e]/10 bg-ivory">
+      <div className="navbar mx-auto max-w-7xl px-5 sm:px-8">
         <div className="navbar-start">
-          <NavLink to="/" end className="btn btn-ghost text-xl">
-            RRICO
+          <NavLink to="/" end className="brand-link flex items-center gap-3" aria-label="RRICO home">
+            <img src={logo} alt="" className="h-12 w-12 object-contain" />
+            <span className="brand-serif text-xl font-semibold text-brown">RRICO</span>
           </NavLink>
         </div>
 
@@ -18,7 +20,13 @@ function Navbar() {
           <ul className="menu menu-horizontal gap-1 px-1">
             {links.map(({ to, label, end }) => (
               <li key={to}>
-                <NavLink to={to} end={end} className={({ isActive }) => isActive ? 'active' : ''}>
+                <NavLink
+                  to={to}
+                  end={end}
+                  className={({ isActive }) =>
+                    `brand-link rounded-full px-4 py-2 text-sm font-semibold ${isActive ? 'bg-cream text-brand-orange' : 'text-brown'}`
+                  }
+                >
                   {label}
                 </NavLink>
               </li>
@@ -27,7 +35,10 @@ function Navbar() {
         </nav>
 
         <div className="navbar-end gap-2">
-          <NavLink to="/contact" className="btn btn-primary btn-sm sm:btn-md">
+          <NavLink
+            to="/contact"
+            className="hidden text-sm font-semibold text-brown sm:inline-flex"
+          >
             Get Quote
           </NavLink>
           <button
@@ -59,7 +70,7 @@ function Navbar() {
       <nav
         id="mobile-navigation"
         aria-label="Mobile navigation"
-        className={`absolute left-0 right-0 top-full bg-base-200 p-2 shadow-lg lg:hidden ${isMenuOpen ? 'block' : 'hidden'}`}
+        className={`absolute left-0 right-0 top-full border-t border-[#4b281e]/10 bg-ivory p-3 shadow-[0_12px_24px_rgba(75,40,30,.08)] lg:hidden ${isMenuOpen ? 'block' : 'hidden'}`}
       >
         <ul className="menu w-full">
           {links.map(({ to, label, end }) => (

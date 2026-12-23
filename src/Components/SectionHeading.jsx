@@ -14,24 +14,24 @@ const SectionHeading = ({
       className={`
         w-full max-w-3xl
         ${isLeft ? "text-left" : "text-center mx-auto"}
-        ${isLight ? "text-white" : "text-gray-900"}
+        ${isLight ? "text-white" : "text-brown"}
         ${className}
       `}
     >
       {subtitle && (
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[3px] text-amber-500">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[3px] text-brand-orange">
           {subtitle}
         </p>
       )}
 
-      <h2 className="mb-4 text-3xl font-bold leading-tight md:text-4xl lg:text-5xl">
+      <h2 className="brand-serif mb-4 text-3xl font-semibold leading-tight md:text-4xl lg:text-5xl">
         {title}
       </h2>
 
       {description && (
         <p
           className={`text-base leading-relaxed md:text-lg ${
-            isLight ? "text-gray-300" : "text-gray-600"
+            isLight ? "text-gray-300" : "text-muted-brown"
           }`}
         >
           {description}
