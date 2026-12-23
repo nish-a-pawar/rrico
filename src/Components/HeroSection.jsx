@@ -26,30 +26,32 @@ function HeroSection() {
               className="h-full w-full object-cover"
             />
 
-            <div className="absolute inset-0 bg-gradient-to-r from-white/55 via-[#351a13]/10 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#351a13]/70 via-[#351a13]/20 to-transparent sm:from-[#351a13]/60"></div>
 
           
-            <div className="absolute left-5 right-5 top-1/2 z-10 max-w-xl -translate-y-1/2 text-white sm:left-8 sm:right-auto md:left-[calc((100%-1280px)/2+32px)] lg:left-[calc((100%-1280px)/2+48px)]">
+            <div className="absolute left-5 right-5 top-[48%] z-10 max-w-[32rem] -translate-y-1/2 text-white sm:left-8 sm:right-auto md:left-[calc((100%-1280px)/2+32px)] lg:left-[calc((100%-1280px)/2+48px)]">
 
               <SectionHeading
-                subtitle="EVERYDAY ESSENTIALS"
-                title="Goods for the Home"
+                subtitle={slide.subtitle}
+                title={slide.title}
                 align="left"
-                description="That Make Life Better"
-                classname =""
-          />
+                description={slide.description}
+                theme="light"
+                headingLevel={index === 0 ? "h1" : "h2"}
+                className="text-white"
+              />
 
               <Link
-                to="/products"
-                className="btn brand-btn rounded-full px-6 py-3 mt-6 text-sm font-semibold sm:text-base"
+                to={slide.productId ? `/products/${slide.productId}` : "/products"}
+                className="btn brand-btn mt-6 rounded-full px-6 py-3 text-sm font-semibold sm:text-base"
               >
-                Explore Products
+                {slide.cta}
               </Link>
 
             </div>
 
             {/* Navigation Arrows */}
-            <div className="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between z-20">
+            <div className="absolute bottom-5 left-5 right-5 z-20 flex justify-between sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2">
               <a
                 href={`#${previousSlide.id}`}
                 className="btn btn-circle"

@@ -3,32 +3,24 @@ import ProductCard from "../Components/ProductCard.jsx";
 import InfoCards from "../Components/InfoCards.jsx";
 import SectionHeading from "../Components/SectionHeading.jsx";
 import { Link } from "react-router-dom";
-import slider1 from "../assets/slider1.png";
+import logo from "../assets/rrico-logo.png";
 import { products } from "../data/products.js";
 
 const reasons = [
   {
     number: "01",
     title: "A focused range",
-    description:
-      "Three products, presented clearly for the Indian kitchen and home.",
+    description: "Three products organised around household and home use.",
   },
   {
     number: "02",
-    title: "Care in every pack",
-    description:
-      "A consistent presentation from product selection through to delivery.",
+    title: "Clear categories",
+    description: "Spices, dry fruits and home fragrance are shown separately.",
   },
   {
     number: "03",
-    title: "Sizes for every home",
-    description: "Choose from the range shown on the products page.",
-  },
-  {
-    number: "04",
-    title: "Easy to reach",
-    description:
-      "Use the contact page to send a question or a trade enquiry.",
+    title: "Direct enquiries",
+    description: "Use the Contact page to ask about the RRICO range.",
   },
 ];
 
@@ -58,7 +50,7 @@ function Home() {
             title="A simpler way to stock your home."
             align="center"
           />
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-14">
             {reasons.map((reason) => (
               <InfoCards key={reason.number} {...reason} />
             ))}
@@ -67,21 +59,17 @@ function Home() {
       </section>
 
       <section className="px-5 py-16 sm:px-8 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
-          <div className="overflow-hidden rounded-2xl bg-cream">
-            <img
-              src={slider1}
-              alt="RRICO range of turmeric, raisins and room freshener"
-              className="aspect-[5/4] w-full object-cover"
-            />
+        <div className="mx-auto grid max-w-7xl items-center gap-10 rounded-2xl border border-[#4b281e]/10 bg-cream p-6 sm:p-10 lg:grid-cols-[.35fr_.65fr] lg:px-16 lg:py-14">
+          <div className="flex justify-center">
+            <img src={logo} alt="" className="h-44 w-44 object-contain sm:h-52 sm:w-52" />
           </div>
-          <div>
+          <div className="text-center lg:text-left">
             <SectionHeading
               subtitle="OUR STORY"
               title="Rooted in the Indian home."
-              description="We began with a simple idea: the things a home uses every day deserve to be chosen with care. We started in the kitchen and are growing, one well-made product at a time, into the rest of the home."
-              align="left"
-              className="max-w-xl"
+              description="Our story and brand history are being prepared for publication. Approved details will be added here before launch."
+              align="center"
+              className="mx-auto max-w-xl lg:mx-0 lg:text-left"
             />
             <Link
               to="/about"

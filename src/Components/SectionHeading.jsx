@@ -5,9 +5,11 @@ const SectionHeading = ({
   align = "center",
   theme = "dark",
   className = "",
+  headingLevel = "h2",
 }) => {
   const isLeft = align === "left";
   const isLight = theme === "light";
+  const HeadingTag = headingLevel;
 
   return (
     <div
@@ -24,9 +26,9 @@ const SectionHeading = ({
         </p>
       )}
 
-      <h2 className="brand-serif mb-4 text-3xl font-semibold leading-tight md:text-4xl lg:text-5xl">
+      <HeadingTag className="brand-serif mb-4 text-3xl font-semibold leading-tight md:text-4xl lg:text-5xl">
         {title}
-      </h2>
+      </HeadingTag>
 
       {description && (
         <p

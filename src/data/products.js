@@ -7,20 +7,21 @@ export const products = [
     id: "turmeric-powder",
     name: "Turmeric Powder",
     category: "Spices",
-    description:
-      "Turmeric powder is a vibrant yellow spice derived from the root of the turmeric plant. It is widely used in cooking for its earthy flavor and color, as well as for its potential health benefits, including anti-inflammatory and antioxidant properties.",
+    description: "Product description and approved details coming soon.",
     image: turmericImage,
   },
   {
     id: "raisins",
     name: "Raisins",
     category: "Dry Fruits",
+    description: "Product description and approved details coming soon.",
     image: raisinsImage,
   },
   {
     id: "room-freshener",
     name: "Room Freshener",
     category: "Home Fragrance",
+    description: "Product description and approved details coming soon.",
     image: freshenerImage,
   },
 ];

@@ -1,4 +1,3 @@
-import { MapPin, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "../assets/rrico-logo.png";
 
@@ -17,25 +16,11 @@ const Footer = () => {
         </div>
 
         <div>
-          <h4 className="text-white text-sm font-semibold uppercase tracking-wider mb-3">
-            Product
-          </h4>
+          <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white">Products</h4>
           <ul className="space-y-2 text-sm">
-            <li>
-                <Link to="/products" className="brand-link text-[#dcd0c4] hover:text-white">
-                Turmeric
-                </Link>
-            </li>
-            <li>
-              <Link to="/products" className="brand-link text-[#dcd0c4] hover:text-white">
-                Raisins
-              </Link>
-            </li>
-            <li>
-              <Link to="/products" className="brand-link text-[#dcd0c4] hover:text-white">
-                Fragrances
-              </Link>
-            </li>
+            <li><Link to="/products/turmeric-powder" className="brand-link text-[#dcd0c4] hover:text-white">Turmeric Powder</Link></li>
+            <li><Link to="/products/raisins" className="brand-link text-[#dcd0c4] hover:text-white">Raisins</Link></li>
+            <li><Link to="/products/room-freshener" className="brand-link text-[#dcd0c4] hover:text-white">Room Freshener</Link></li>
           </ul>
         </div>
 
@@ -63,58 +48,14 @@ const Footer = () => {
         </div>
 
         <div>
-          <h4 className="text-white text-sm font-semibold uppercase tracking-wider mb-3">
-            Contact
-          </h4>
-          <ul className="space-y-2 text-sm">
-            <li>
-              <a
-                href="https://whatsapp.com"
-                target="_blank"
-                rel="noreferrer"
-                className="brand-link text-[#dcd0c4] hover:text-white"
-              >
-                WhatsApp : 8459763568
-              </a>
-            </li>
-            <li>
-              <a
-                href="#"
-                className="brand-link text-[#dcd0c4] hover:text-white"
-              >
-                <Mail className="mr-2 inline h-4 w-4" aria-hidden="true" />
-                rrico@gmail.com
-              </a>
-            </li>
-            <li>
-              <a
-                href="#"
-                className="brand-link text-[#dcd0c4] hover:text-white"
-              >
-                Instagram :galaxy_graphics_ind
-              </a>
-            </li>
-            <li>
-              <a
-                href="#"
-                className="brand-link text-[#dcd0c4] hover:text-white"
-              >
-                <MapPin className="mr-2 inline h-4 w-4" aria-hidden="true" />
-                Near Pramod Dairy vishrambag , Sangli, Maharashtra 416416
-              </a>
-            </li>
-            <li>
-              <a href="/privacy" className="brand-link text-[#dcd0c4] hover:text-white">
-                Privacy Policy
-              </a>
-            </li>
-          </ul>
+          <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white">Enquiries</h4>
+          <Link to="/contact" className="brand-link text-sm text-[#dcd0c4] hover:text-white">Contact RRICO</Link>
         </div>
       </div>
 
       {/* Bottom Copyright Bar */}
       <div className="border-t border-white/10 px-6 py-6 text-center text-sm text-[#dcd0c4]">
-        &copy; {new Date().getFullYear()} BrandName. All rights reserved.
+        &copy; {new Date().getFullYear()} RRICO. All rights reserved.
       </div>
     </footer>
   );
