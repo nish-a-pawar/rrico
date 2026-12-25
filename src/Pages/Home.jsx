@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import HeroSection from "../Components/HeroSection.jsx";
 import ProductCard from "../Components/ProductCard.jsx";
 import InfoCards from "../Components/InfoCards.jsx";
@@ -25,19 +26,51 @@ const reasons = [
 ];
 
 function Home() {
+  useEffect(() => {
+    const revealElements = document.querySelectorAll("[data-home-reveal]");
+
+    if (!("IntersectionObserver" in window)) {
+      revealElements.forEach((element) => element.classList.add("is-visible"));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+    );
+
+    revealElements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main className="bg-ivory">
       <HeroSection />
       <section className="px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            subtitle="OUR RANGE"
-            title="Picked for everyday use."
-            align="center"
-          />
+          <div data-home-reveal>
+            <SectionHeading
+              subtitle="OUR RANGE"
+              title="Picked for everyday use."
+              align="center"
+            />
+          </div>
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 lg:mt-14 lg:gap-7">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {products.map((product, index) => (
+              <div
+                key={product.id}
+                data-home-reveal
+                style={{ transitionDelay: `${index * 100}ms` }}
+              >
+                <ProductCard product={product} />
+              </div>
             ))}
           </div>
         </div>
@@ -45,21 +78,29 @@ function Home() {
 
       <section className="border-y border-[#4b281e]/10 bg-cream px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            subtitle="WHY CHOOSE US"
-            title="A simpler way to stock your home."
-            align="center"
-          />
+          <div data-home-reveal>
+            <SectionHeading
+              subtitle="WHY CHOOSE US"
+              title="A simpler way to stock your home."
+              align="center"
+            />
+          </div>
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-14">
-            {reasons.map((reason) => (
-              <InfoCards key={reason.number} {...reason} />
+            {reasons.map((reason, index) => (
+              <div
+                key={reason.number}
+                data-home-reveal
+                style={{ transitionDelay: `${index * 100}ms` }}
+              >
+                <InfoCards {...reason} />
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       <section className="px-5 py-16 sm:px-8 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 rounded-2xl border border-[#4b281e]/10 bg-cream p-6 sm:p-10 lg:grid-cols-[.35fr_.65fr] lg:px-16 lg:py-14">
+        <div data-home-reveal className="mx-auto grid max-w-7xl items-center gap-10 rounded-2xl border border-[#4b281e]/10 bg-cream p-6 sm:p-10 lg:grid-cols-[.35fr_.65fr] lg:px-16 lg:py-14">
           <div className="flex justify-center">
             <img src={logo} alt="" className="h-44 w-44 object-contain sm:h-52 sm:w-52" />
           </div>

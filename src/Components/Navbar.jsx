@@ -1,10 +1,37 @@
-import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
 import { links } from '../constants.jsx'
 import logo from '../assets/rrico-logo.png'
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const navListRef = useRef(null)
+  const [activePill, setActivePill] = useState(null)
+  const { pathname } = useLocation()
+
+  useLayoutEffect(() => {
+    const updateActivePill = () => {
+      const navList = navListRef.current
+      const activeLink = navList?.querySelector('[aria-current="page"]')
+
+      if (!navList || !activeLink) {
+        setActivePill(null)
+        return
+      }
+
+      const navBounds = navList.getBoundingClientRect()
+      const linkBounds = activeLink.getBoundingClientRect()
+      setActivePill({
+        transform: `translate(${linkBounds.left - navBounds.left}px, ${linkBounds.top - navBounds.top}px)`,
+        width: linkBounds.width,
+        height: linkBounds.height,
+      })
+    }
+
+    updateActivePill()
+    window.addEventListener('resize', updateActivePill)
+    return () => window.removeEventListener('resize', updateActivePill)
+  }, [pathname])
 
   return (
     <header className="relative z-50 w-full border-b border-[#4b281e]/10 bg-ivory">
@@ -17,14 +44,21 @@ function Navbar() {
         </div>
 
         <nav aria-label="Main navigation" className="navbar-center hidden lg:flex">
-          <ul className="menu menu-horizontal gap-1 px-1">
+          <ul ref={navListRef} className="menu menu-horizontal relative gap-1 px-1">
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute left-0 top-0 z-0 rounded-full bg-cream shadow-[0_2px_3px_rgba(75,40,30,.24)] transition-[transform,width,height] duration-300 ease-out ${
+                activePill ? 'opacity-100' : 'opacity-0'
+              }`}
+              style={activePill ?? undefined}
+            />
             {links.map(({ to, label, end }) => (
               <li key={to}>
                 <NavLink
                   to={to}
                   end={end}
                   className={({ isActive }) =>
-                    `brand-link rounded-full px-4 py-2 text-sm font-semibold ${isActive ? 'bg-cream text-brand-orange' : 'text-brown'}`
+                    `navbar-link brand-link relative z-10 rounded-full px-4 py-2 text-sm font-semibold ${isActive ? 'text-brand-orange' : 'text-brown'}`
                   }
                 >
                   {label}
