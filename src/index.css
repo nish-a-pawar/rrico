@@ -100,25 +100,17 @@ select {
 
 .navbar-link {
   background-color: transparent !important;
-  transition:
-    background-color 180ms ease,
-    box-shadow 180ms ease,
-    color 180ms ease;
-}
-
-.navbar-link[aria-current="page"] {
-  color: var(--rrico-orange) !important;
+  transition: color 180ms ease;
 }
 
 .navbar-link:hover {
-  background-color: var(--rrico-brown) !important;
-  box-shadow: 0 2px 3px rgba(75, 40, 30, 0.24) !important;
-  color: #fff !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--rrico-brown) !important;
 }
 
-.navbar-link:active {
-  background-color: var(--rrico-cream) !important;
-  box-shadow: none !important;
+.navbar-link[aria-current="page"],
+.navbar-link[aria-current="page"]:hover {
   color: var(--rrico-orange) !important;
 }
 
