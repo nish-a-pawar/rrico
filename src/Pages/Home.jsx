@@ -2,16 +2,10 @@ import { useEffect } from "react";
 import HeroSection from "../Components/HeroSection.jsx";
 import ProductCard from "../Components/ProductCard.jsx";
 import SectionHeading from "../Components/SectionHeading.jsx";
-import { ArrowRight, House, PackageCheck, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "../assets/rrico-logo.png";
 import { products } from "../data/products.js";
-
-const rangeHighlights = [
-  { icon: Sparkles, label: "Spices", description: "A pantry favourite" },
-  { icon: PackageCheck, label: "Dry fruits", description: "Simple everyday goodness" },
-  { icon: House, label: "Home fragrance", description: "A fresh finishing touch" },
-];
 
 const reasons = [
   {
@@ -59,30 +53,6 @@ function Home() {
   return (
     <main className="bg-ivory">
       <HeroSection />
-      <section className="border-b border-[#4b281e]/10 bg-cream px-5 py-7 sm:px-8">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-0">
-          {rangeHighlights.map(({ icon: Icon, label, description }, index) => (
-            <div
-              key={label}
-              data-home-reveal
-              style={{ transitionDelay: `${index * 90}ms` }}
-              className="flex items-center gap-4 sm:px-6 sm:first:pl-0 sm:last:pr-0"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ivory text-brand-orange">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div>
-                <h2 className="font-semibold text-brown">{label}</h2>
-                <p className="mt-1 text-sm text-muted-brown">{description}</p>
-              </div>
-              {index < rangeHighlights.length - 1 && (
-                <span className="ml-auto hidden h-10 border-r border-[#4b281e]/10 sm:block" />
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section className="px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end" data-home-reveal>

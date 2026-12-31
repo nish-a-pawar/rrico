@@ -13,8 +13,6 @@ import logo from '../assets/rrico-logo.png'
 import heroImg from '../assets/hero.png'
 import slider1 from '../assets/slider1.png'
 import slider2 from '../assets/slider2.png'
-import slider3 from '../assets/slider3.png'
-import slider4 from '../assets/slider4.png'
 
 // ─── Scroll reveal hook ────────────────────────────────────────
 function useReveal() {
@@ -66,13 +64,6 @@ const values = [
     description:
       'From spices to home fragrance, we believe the ordinary things in life deserve extraordinary care.',
   },
-]
-
-const galleryImages = [
-  { src: slider1, alt: 'RRICO product range overview' },
-  { src: slider2, alt: 'Fresh turmeric powder' },
-  { src: slider3, alt: 'Golden raisins in a bowl' },
-  { src: slider4, alt: 'Room freshener on counter' },
 ]
 
 // ─── Component ─────────────────────────────────────────────────
@@ -312,39 +303,7 @@ function About() {
         </div>
       </section>
 
-      {/* ── 6. Product Gallery ─────────────────────────────────── */}
-      <section className="px-5 py-20 sm:px-8 lg:py-28">
-        <div className="mx-auto max-w-7xl">
-          <div data-reveal className="mb-14 text-center">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[3px] text-brand-orange">
-              Discover Our Range
-            </p>
-            <h2 className="brand-serif text-3xl font-semibold text-brown sm:text-4xl">
-              Three products.<br className="hidden sm:block" /> All essential.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {galleryImages.map(({ src, alt }, i) => (
-              <div
-                key={alt}
-                data-reveal
-                style={{ transitionDelay: `${i * 80}ms` }}
-                className="group overflow-hidden rounded-2xl"
-              >
-                <img
-                  src={src}
-                  alt={alt}
-                  className="aspect-square w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-                  style={{ '--tw-scale-x': 1.08, '--tw-scale-y': 1.08 }}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 7. CTA Banner ──────────────────────────────────────── */}
+      {/* ── 6. CTA Banner ──────────────────────────────────────── */}
       <section className="px-5 pb-20 sm:px-8 lg:pb-28">
         <div
           data-reveal

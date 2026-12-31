@@ -1,36 +1,35 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
 import { links } from '../constants.jsx'
 import logo from '../assets/rrico-logo.png'
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const navListRef = useRef(null)
-  const [activePill, setActivePill] = useState(null)
+  const [activeIndicator, setActiveIndicator] = useState(null)
   const { pathname } = useLocation()
 
   useLayoutEffect(() => {
-    const updateActivePill = () => {
+    const updateActiveIndicator = () => {
       const navList = navListRef.current
       const activeLink = navList?.querySelector('[aria-current="page"]')
 
       if (!navList || !activeLink) {
-        setActivePill(null)
+        setActiveIndicator(null)
         return
       }
 
       const navBounds = navList.getBoundingClientRect()
       const linkBounds = activeLink.getBoundingClientRect()
-      setActivePill({
-        transform: `translate(${linkBounds.left - navBounds.left}px, ${linkBounds.top - navBounds.top}px)`,
-        width: linkBounds.width,
-        height: linkBounds.height,
-      })
+      setActiveIndicator(
+        `translateX(${linkBounds.left - navBounds.left + linkBounds.width / 2 - 10}px)`,
+      )
     }
 
-    updateActivePill()
-    window.addEventListener('resize', updateActivePill)
-    return () => window.removeEventListener('resize', updateActivePill)
+    updateActiveIndicator()
+    window.addEventListener('resize', updateActiveIndicator)
+    return () => window.removeEventListener('resize', updateActiveIndicator)
   }, [pathname])
 
   return (
@@ -44,22 +43,20 @@ function Navbar() {
         </div>
 
         <nav aria-label="Main navigation" className="navbar-center hidden lg:flex">
-          <ul ref={navListRef} className="menu menu-horizontal relative gap-1 px-1">
+          <ul ref={navListRef} className="relative flex h-full items-center gap-7">
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute left-0 top-0 z-0 rounded-full bg-cream shadow-[0_2px_3px_rgba(75,40,30,.24)] transition-[transform,width,height] duration-300 ease-out ${
-                activePill ? 'opacity-100' : 'opacity-0'
+              className={`pointer-events-none absolute bottom-2 left-0 h-0.5 w-5 rounded-full bg-brand-orange transition-[transform,opacity] duration-300 ease-out ${
+                activeIndicator ? 'opacity-100' : 'opacity-0'
               }`}
-              style={activePill ?? undefined}
+              style={{ transform: activeIndicator ?? undefined }}
             />
             {links.map(({ to, label, end }) => (
               <li key={to}>
                 <NavLink
                   to={to}
                   end={end}
-                  className={({ isActive }) =>
-                    `navbar-link brand-link relative z-10 rounded-full px-4 py-2 text-sm font-semibold ${isActive ? 'text-brand-orange' : 'text-brown'}`
-                  }
+                  className="navbar-link brand-link inline-flex items-center py-5 text-sm font-semibold tracking-wide text-brown"
                 >
                   {label}
                 </NavLink>
@@ -71,9 +68,10 @@ function Navbar() {
         <div className="navbar-end gap-2">
           <NavLink
             to="/contact"
-            className="hidden text-sm font-semibold text-brown sm:inline-flex"
+            className="brand-link group hidden items-center gap-1 text-sm font-semibold tracking-wide text-brown sm:inline-flex"
           >
             Get Quote
+            <ArrowUpRight className="h-4 w-4 text-brand-orange transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </NavLink>
           <button
             type="button"
@@ -104,15 +102,15 @@ function Navbar() {
       <nav
         id="mobile-navigation"
         aria-label="Mobile navigation"
-        className={`absolute left-0 right-0 top-full border-t border-[#4b281e]/10 bg-ivory p-3 shadow-[0_12px_24px_rgba(75,40,30,.08)] lg:hidden ${isMenuOpen ? 'block' : 'hidden'}`}
+        className={`absolute left-0 right-0 top-full border-t border-[#4b281e]/10 bg-ivory px-5 py-4 shadow-[0_12px_24px_rgba(75,40,30,.08)] lg:hidden ${isMenuOpen ? 'block' : 'hidden'}`}
       >
-        <ul className="menu w-full">
+        <ul className="mx-auto grid max-w-7xl gap-1">
           {links.map(({ to, label, end }) => (
             <li key={to}>
               <NavLink
                 to={to}
                 end={end}
-                className={({ isActive }) => isActive ? 'active' : ''}
+                className="mobile-nav-link brand-link block border-b border-[#4b281e]/10 py-3 text-sm font-semibold text-brown last:border-0"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {label}
